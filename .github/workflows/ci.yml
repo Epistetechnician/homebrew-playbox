@@ -1,0 +1,21 @@
+name: Formula CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Ruby syntax and formula invariants
+        run: |
+          ruby -c Formula/playbox.rb
+          grep -q 'class Playbox < Formula' Formula/playbox.rb
+          grep -q 'sha256' Formula/playbox.rb
+          grep -q 'https://github.com/Epistetechnician/playbox/releases/download/' Formula/playbox.rb
